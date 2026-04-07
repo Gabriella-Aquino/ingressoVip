@@ -1,0 +1,28 @@
+<div class="min-h-screen bg-gray-100 flex items-center justify-center p-6">
+
+  <div class="bg-white shadow-lg rounded-2xl p-6 w-full max-w-md space-y-6">
+
+    <app-ticket-item-component
+      [nomeEvento]="'Angular Conf 2026'"
+      [(quantidade)]="qtd"
+      (solicitarCancelamento)="onCancelamento()"
+    ></app-ticket-item-component>
+
+    <div class="border-t pt-4 space-y-2">
+
+      <p class="text-sm text-gray-600">
+        Status:
+        <span class="font-medium text-gray-800">
+          {{ mensagemStatus() }}
+        </span>
+      </p>
+
+      <p class="text-lg font-semibold text-gray-800">
+        Total: R$ {{ qtd() * 150 }}
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
