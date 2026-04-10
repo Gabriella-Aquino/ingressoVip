@@ -1,4 +1,4 @@
-import { Component, input, model, output } from '@angular/core';
+import { Component, EventEmitter, input, model, output } from '@angular/core';
 
 @Component({
   selector: 'app-ticket-item-component',
@@ -7,26 +7,44 @@ import { Component, input, model, output } from '@angular/core';
   styleUrl: './ticket-item-component.css',
 })
 export class TicketItemComponent {
-  nomeEvento = input.required<string>();
-  quantidade = model<number>(1);
-  solicitarCancelamento = output<void>();
+  eventName = input.required<string>();
+  quant = model<number>(1);
+  isCanceled = output<boolean>();
+  COUPONS: { code: string; value: number }[] = [
+    { code: 'AE26', value: 100 },
+    { code: 'AE0026', value: 40 },
+    { code: 'AE2026', value: 15 },
+  ];
+  discount = model<number>(0);
 
-  incrementar() {
-    this.quantidade.update(q => q + 1);
+  addTicket() {
+    this.quant.set(this.quant() + 1);
   }
 
-  decrementar() {
-    this.quantidade.update(q => q > 1 ? q - 1 : 1);
+  subtractTicket() {
+    if(this.quant() <= 1) return
+    this.quant.set(this.quant() - 1);
   }
 
-  cancelar() {
-    this.solicitarCancelamento.emit();
+  handleCancel() {
+    this.isCanceled.emit(true);
   }
 
-  aplicarCupom(event: Event) {
-    const input = event.target as HTMLInputElement;
-    const valor = input.value;
+  handleCoupon(event: KeyboardEvent) {
+    if (event.key == 'Enter') {
+      const input = event.target as HTMLInputElement;
+      const code = input.value.trim();
+      const coupon = this.COUPONS.find((coupon) => coupon.code === code);
 
-    alert(`Buscando cupom: ${valor}`);
+      if (coupon) {
+        this.discount.set(coupon.value);
+      }
+      
+      const mensage = coupon
+        ? `Cupom ${coupon.code}\n valor: R$${coupon.value.toFixed(2)}`
+        : 'Cupon INVALIDO';
+
+      alert(mensage);
+    }
   }
 }

@@ -8,10 +8,11 @@ import { TicketItemComponent } from '../ticket-item-component/ticket-item-compon
   styleUrl: './checkout-component.css',
 })
 export class CheckoutComponent {
-  qtd = signal(1);
-  mensagemStatus = signal('Aguardando finalização...');
+  qtd = signal(1)
+  discount = signal(0)
+  mensagemStatus = signal<string>('Aguardando finalização...')
 
-  onCancelamento() {
-    this.mensagemStatus.set('O usuário solicitou o cancelamento da compra!');
+  handleCancel(){
+    this.mensagemStatus.set("O usuário solicitou o cancelamento da compra!")
   }
 }
