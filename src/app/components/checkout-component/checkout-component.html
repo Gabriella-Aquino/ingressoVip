@@ -1,20 +1,41 @@
-<div class="max-w-md mx-auto mt-10 p-6 bg-white rounded-2xl shadow-lg flex flex-col gap-4">
-  <app-ticket-item-component
-    eventName="Angular2026"
-    (isCanceled)="handleCancel()"
-    [(discount)]="discount"
-    [(quant)]="qtd"
-  ></app-ticket-item-component>
+<section class="checkout">
+  <header class="checkout__header">
+    <span class="checkout__caption">Carrinho</span>
+    <h1>Angular Conf 2026</h1>
+    <p>{{ totalIngressos() }} ingresso(s) no carrinho.</p>
+    <strong class="checkout__total">
+      Total: {{ valorFinal() | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+    </strong>
+    @if (desconto() > 0) {
+      <p class="checkout__discount">
+        Desconto aplicado:
+        {{ desconto() | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+        com o cupom {{ cupomAplicado() }}.
+      </p>
+    }
+    @if (ganhouBrinde()) {
+      <p class="checkout__gift">Você ganhou um brinde!</p>
+    }
 
-  <span class="text-sm text-gray-500">
-    {{ mensagemStatus() }}
-  </span>
+    <input
+      class="checkout__coupon-input"
+      placeholder="Digite seu cupom e pressione Enter"
+      (keyup)="handleCoupon($event)"
+    />
+  </header>
 
-  <span class="text-xl font-semibold">
-    Valor: R$ {{ qtd() * 150 - discount() }}
-  </span>
+  @if (totalIngressos() === 0) {
+    <p class="checkout__empty">Seu carrinho está vazio</p>
+  }
 
-  <span class="text-green-600 text-sm">
-    {{ discount() > 0 ? '- desconto de R$ ' + discount() + ' aplicado' : '' }}
-  </span>
-</div>
+  <div class="checkout__list">
+    @for (ticket of tickets(); track ticket.id) {
+      <app-ticket-item-component
+        [ticket]="ticket"
+        [cardTitle]="ticket.tipo"
+        (increase)="increaseTicket($event)"
+        (decrease)="decreaseTicket($event)"
+      />
+    }
+  </div>
+</section>
