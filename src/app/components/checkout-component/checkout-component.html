@@ -28,14 +28,29 @@
     <p class="checkout__empty">Seu carrinho está vazio</p>
   }
 
-  <div class="checkout__list">
+  <ul class="checkout__list">
     @for (ticket of tickets(); track ticket.id) {
-      <app-ticket-item-component
-        [ticket]="ticket"
-        [cardTitle]="ticket.tipo"
-        (increase)="increaseTicket($event)"
-        (decrease)="decreaseTicket($event)"
-      />
+      <li
+        [class]="{
+          checkout__ticket: true,
+          'ingresso-destaque': ticket.tipo === 'VIP',
+        }"
+      >
+        <app-ticket-item-component
+          [ticket]="ticket"
+          [cardTitle]="ticket.tipo"
+          (increase)="increaseTicket($event)"
+          (decrease)="decreaseTicket($event)"
+        />
+
+        <div class="checkout__capacity" aria-label="Ingressos restantes no lote">
+          <div
+            class="checkout__capacity-bar"
+            [style.width.%]="ticket.lotePercentual"
+            [style.background-color]="ticket.lotePercentual < 20 ? 'red' : 'green'"
+          ></div>
+        </div>
+      </li>
     }
-  </div>
+  </ul>
 </section>

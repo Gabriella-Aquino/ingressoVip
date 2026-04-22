@@ -8,4 +8,6 @@ export interface Ticket {
   preco: number;
   descricao: string;
   quantidade: number;
+  loteTotal: number;
+  lotePercentual: number;
 }

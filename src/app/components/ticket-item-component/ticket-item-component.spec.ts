@@ -14,6 +14,8 @@ describe('TicketItemComponent', () => {
     data: new Date('2026-09-18T09:00:00'),
     preco: 1290,
     quantidade: 1,
+    loteTotal: 7,
+    lotePercentual: 86,
     descricao: 'Descricao longa para testar o resumo do ingresso.',
   };
 

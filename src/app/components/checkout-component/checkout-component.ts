@@ -24,6 +24,8 @@ export class CheckoutComponent {
       data: new Date('2026-09-18T09:00:00'),
       preco: 1290,
       quantidade: 1,
+      loteTotal: 7,
+      lotePercentual: 86,
       descricao:
         'Acesso VIP aos três dias de evento, lounge exclusivo, kit premium, assentos reservados e encontro com palestrantes convidados.',
     },
@@ -34,6 +36,8 @@ export class CheckoutComponent {
       data: new Date('2026-09-19T09:00:00'),
       preco: 690,
       quantidade: 1,
+      loteTotal: 25,
+      lotePercentual: 96,
       descricao:
         'Entrada completa para trilhas técnicas, feira de patrocinadores, networking com a comunidade e acesso às gravações oficiais.',
     },
@@ -44,6 +48,8 @@ export class CheckoutComponent {
       data: new Date('2026-09-20T09:00:00'),
       preco: 345,
       quantidade: 1,
+      loteTotal: 12,
+      lotePercentual: 92,
       descricao:
         'Ingresso com valor reduzido para estudantes, acesso às palestras do dia, certificado digital e áreas de convivência do evento.',
     },
@@ -103,9 +109,14 @@ export class CheckoutComponent {
           return ticket;
         }
 
+        const quantidade = Math.max(0, Math.min(ticket.loteTotal, ticket.quantidade + delta));
+        const ingressosRestantes = ticket.loteTotal - quantidade;
+        const lotePercentual = Math.round((ingressosRestantes / ticket.loteTotal) * 100);
+
         return {
           ...ticket,
-          quantidade: Math.max(0, ticket.quantidade + delta),
+          quantidade,
+          lotePercentual,
         };
       }),
     );

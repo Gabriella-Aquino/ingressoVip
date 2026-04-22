@@ -14,7 +14,7 @@
   margin: 0;
   font-size: 1.25rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--card-title-color, #0f172a);
 }
 
 .card__content {
