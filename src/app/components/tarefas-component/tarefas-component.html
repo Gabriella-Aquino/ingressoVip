@@ -1,0 +1,19 @@
+<form [formGroup]="tarefaForm" (ngSubmit)="onSubmit()" class="flex flex-col items-center gap-10">
+  <div class="flex gap-2 items-center">
+    <label for="titulo" class="text-xl font-medium">Titulo:</label>
+    <input type="text" formControlName="titulo" class="rounded-2xl border border-gray-600 p-1 px-4" />
+    <button
+      type="submit"
+      [disabled]="tarefaForm.invalid"
+      class="p-1 px-2 bg-blue-400 rounded-2xl hover:bg-blue-300"
+    >
+      Salvar
+    </button>
+  </div>
+
+  <ul class="w-[30%] space-y-4">
+    @for (tarefa of tarefas; track tarefa) {
+      <li class="w-full text-center bg-gray-200 rounded-xl p-3">{{ tarefa }}</li>
+    }
+  </ul>
+</form>
