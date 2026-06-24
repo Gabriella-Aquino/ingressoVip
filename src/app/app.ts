@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { TarefasComponent } from './components/tarefas-component/tarefas-component';
+import { PalestranteComponent } from './components/palestrante-component/palestrante-component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, TarefasComponent],
+  imports: [RouterOutlet, PalestranteComponent],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
-export class App {
-}
+export class App {}
