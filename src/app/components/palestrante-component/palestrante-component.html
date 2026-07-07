@@ -1,5 +1,15 @@
 <div class="p-6 flex flex-col gap-6">
 
+  <div class="flex justify-center">
+    <input
+      type="text"
+      placeholder="Pesquisar por nome"
+      [value]="nomeBusca()"
+      (input)="buscarPorNome($any($event.target).value)"
+      class="w-full max-w-md px-4 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+    />
+  </div>
+
   <div class="flex items-center justify-between flex-wrap gap-4">
     <div class="flex flex-wrap gap-2">
       <button
@@ -37,7 +47,7 @@
   </div>
 
   <div class="flex flex-wrap gap-6 justify-center">
-    @for (palestrante of palestrantes(); track palestrante.id) {
+    @for (palestrante of palestrantesExibidos(); track palestrante.id) {
       <div class="flex flex-col rounded-2xl border border-gray-200 shadow-md overflow-hidden w-72">
         <img [src]="palestrante.foto" [alt]="palestrante.nome" class="w-full h-48 object-cover" />
 

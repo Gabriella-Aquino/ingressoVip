@@ -1,5 +1,6 @@
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { debounceTime, distinctUntilChanged, of, switchMap } from 'rxjs';
 import { Palestrante } from '../../models/palestrante.model';
 import { PalestranteService } from '../../services/palestrante-service';
 
@@ -22,6 +23,23 @@ export class PalestranteComponent implements OnInit {
 
   todosPalestrantes = signal<Palestrante[]>([]);
   empresaSelecionada = signal<string | null>(null);
+  nomeBusca = signal('');
+
+  private nomeBusca$ = toObservable(this.nomeBusca);
+
+  private resultadosNome = toSignal(
+    this.nomeBusca$.pipe(
+      debounceTime(500),
+      distinctUntilChanged(),
+      switchMap((nome) => {
+        const nomeTratado = nome.trim();
+        return nomeTratado
+          ? this.palestranteService.buscarPalestrantesPorNome(nomeTratado)
+          : of([] as Palestrante[]);
+      }),
+    ),
+    { initialValue: [] as Palestrante[] },
+  );
 
   palestrantes = computed(() => {
     const empresa = this.empresaSelecionada();
@@ -30,12 +48,20 @@ export class PalestranteComponent implements OnInit {
       : this.todosPalestrantes();
   });
 
+  palestrantesExibidos = computed(() =>
+    this.nomeBusca().trim() ? this.resultadosNome() : this.palestrantes(),
+  );
+
   ngOnInit() {
     this.carregarPalestrantes();
   }
 
   selecionarEmpresa(empresa: string | null) {
     this.empresaSelecionada.set(empresa);
+  }
+
+  buscarPorNome(valor: string) {
+    this.nomeBusca.set(valor);
   }
 
   alternarUrl() {
