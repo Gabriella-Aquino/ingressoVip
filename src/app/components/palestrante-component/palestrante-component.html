@@ -1,23 +1,67 @@
-<div class="flex flex-wrap gap-6 justify-center p-6">
-  @for (palestrante of palestrantes(); track palestrante.nome) {
-    <div class="flex flex-col rounded-2xl border border-gray-200 shadow-md overflow-hidden w-72">
-      <img [src]="palestrante.foto" [alt]="palestrante.nome" class="w-full h-48 object-cover" />
+<div class="p-6 flex flex-col gap-6">
 
-      <div class="flex flex-col gap-2 p-4">
-        <h3 class="text-lg font-bold">{{ palestrante.nome }}</h3>
-        <p class="text-sm text-gray-500">{{ palestrante.cargo }} — {{ palestrante.empresa }}</p>
-        <p class="text-sm text-gray-700">{{ palestrante.bio }}</p>
+  <div class="flex items-center justify-between flex-wrap gap-4">
+    <div class="flex flex-wrap gap-2">
+      <button
+        (click)="selecionarEmpresa(null)"
+        class="px-4 py-1.5 rounded-full text-sm font-medium border transition-colors"
+        [class]="empresaSelecionada() === null
+          ? 'bg-blue-600 text-white border-blue-600'
+          : 'bg-white text-gray-600 border-gray-300 hover:border-blue-400'"
+      >
+        Todos
+      </button>
 
-        <hr class="border-gray-200" />
+      @for (empresa of empresas; track empresa) {
+        <button
+          (click)="selecionarEmpresa(empresa)"
+          class="px-4 py-1.5 rounded-full text-sm font-medium border transition-colors"
+          [class]="empresaSelecionada() === empresa
+            ? 'bg-blue-600 text-white border-blue-600'
+            : 'bg-white text-gray-600 border-gray-300 hover:border-blue-400'"
+        >
+          {{ empresa }}
+        </button>
+      }
+    </div>
 
-        <p class="text-sm font-semibold">{{ palestrante.temaPalestra }}</p>
+    <button
+      (click)="alternarUrl()"
+      class="px-4 py-2 rounded-lg text-sm font-semibold border transition-colors"
+      [class]="urlEstaInvalida()
+        ? 'bg-red-50 text-red-600 border-red-300 hover:bg-red-100'
+        : 'bg-gray-50 text-gray-600 border-gray-300 hover:bg-gray-100'"
+    >
+      {{ urlEstaInvalida() ? '⚠ URL inválida — clique para restaurar' : 'Trocar para URL inválida' }}
+    </button>
+  </div>
 
-        <div class="flex flex-wrap gap-2 text-xs">
-          <span class="bg-blue-100 text-blue-700 rounded-full px-3 py-1">{{ palestrante.trilha }}</span>
-          <span class="bg-green-100 text-green-700 rounded-full px-3 py-1">{{ palestrante.nivel }}</span>
-          <span class="bg-gray-100 text-gray-700 rounded-full px-3 py-1">Dia {{ palestrante.dia }} · {{ palestrante.horario }}</span>
+  <div class="flex flex-wrap gap-6 justify-center">
+    @for (palestrante of palestrantes(); track palestrante.id) {
+      <div class="flex flex-col rounded-2xl border border-gray-200 shadow-md overflow-hidden w-72">
+        <img [src]="palestrante.foto" [alt]="palestrante.nome" class="w-full h-48 object-cover" />
+
+        <div class="flex flex-col gap-2 p-4">
+          <h3 class="text-lg font-bold">{{ palestrante.nome }}</h3>
+          <p class="text-sm text-gray-500">{{ palestrante.cargo }} — {{ palestrante.empresa }}</p>
+          <p class="text-sm text-gray-700">{{ palestrante.bio }}</p>
+
+          <hr class="border-gray-200" />
+
+          <p class="text-sm font-semibold">{{ palestrante.temaPalestra }}</p>
+
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="bg-blue-100 text-blue-700 rounded-full px-3 py-1">{{ palestrante.trilha }}</span>
+            <span class="bg-green-100 text-green-700 rounded-full px-3 py-1">{{ palestrante.nivel }}</span>
+            <span class="bg-gray-100 text-gray-700 rounded-full px-3 py-1">Dia {{ palestrante.dia }} · {{ palestrante.horario }}</span>
+          </div>
         </div>
       </div>
-    </div>
-  }
+    }
+
+    @empty {
+      <p class="text-gray-400 text-sm py-12">Nenhum palestrante encontrado.</p>
+    }
+  </div>
+
 </div>
