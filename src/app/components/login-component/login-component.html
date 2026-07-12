@@ -1,0 +1,37 @@
+<div class="w-full flex flex-col items-center gap-8">
+  <h2 class="text-xl font-medium">Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4 w-[300px]">
+    <div class="flex flex-col gap-1">
+      <label for="email">E-mail</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        class="rounded-2xl border border-gray-600 p-1 px-4"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="senha">Senha</label>
+      <input
+        id="senha"
+        type="password"
+        formControlName="senha"
+        class="rounded-2xl border border-gray-600 p-1 px-4"
+      />
+    </div>
+
+    @if (erro()) {
+      <p class="text-red-600 text-center">{{ erro() }}</p>
+    }
+
+    <button
+      type="submit"
+      [disabled]="loginForm.invalid"
+      class="p-1 px-2 bg-blue-400 rounded-2xl hover:bg-blue-300"
+    >
+      Entrar
+    </button>
+  </form>
+</div>
